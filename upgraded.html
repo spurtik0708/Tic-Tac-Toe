@@ -1,14 +1,51 @@
-<!doctype html><title>Tic Tac Toe Advanced</title><style>body{font-family:Inter,system-ui;background:radial-gradient(700px 400px at 50% 0,#38bdf833,transparent),#0f172a;color:#fff;min-height:100vh;text-align:center}#g{display:grid;grid-template-columns:repeat(3,90px);gap:8px;justify-content:center}button.c{height:90px;font-size:40px}button{background:#38bdf8;border:0;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer}input,select{padding:10px;border-radius:10px}</style>
-<h1>Tic Tac Toe Advanced</h1><p id=st>Your turn X</p><p>Wins <b id=w>0</b> · Losses <b id=l>0</b> · Draws <b id=d>0</b></p>
-<button onclick="init()">New game</button><div id=g></div>
-<script>let a,wins=+localStorage.ttw||0,loss=+localStorage.ttl||0,draws=+localStorage.ttd||0;
-const W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-function win(p){return W.some(x=>x.every(i=>a[i]==p))}
-function init(){a=Array(9).fill('');draw();st.textContent='Your turn X'}
-function draw(){g.innerHTML=a.map((v,i)=>`<button class=c onclick="play(${i})">${v}</button>`).join('');w.textContent=wins;l.textContent=loss;d.textContent=draws}
-function best(){for(let p of['O','X'])for(let i=0;i<9;i++)if(!a[i]){a[i]=p;let ok=win(p);a[i]='';if(ok)return i}return a[4]==''?4:a.findIndex(v=>!v)}
-function play(i){if(a[i])return;a[i]='X';if(end())return;let j=best();if(j>=0)a[j]='O';end();draw()}
-function end(){if(win('X')){wins++;localStorage.ttw=wins;st.textContent='You win';draw();return 1}
-if(win('O')){loss++;localStorage.ttl=loss;st.textContent='Computer wins';draw();return 1}
-if(a.every(v=>v)){draws++;localStorage.ttd=draws;st.textContent='Draw';draw();return 1}return 0}
-init()</script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tic Tac Toe — Professional Edition</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(900px 500px at 15% 0,#38bdf833,transparent),radial-gradient(700px 500px at 90% 15%,#f472b633,transparent),#070b14;color:#f8fafc;min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:32px 20px 52px}.badge{background:#38bdf8;color:#082f49;font-weight:900;padding:6px 14px;border-radius:999px;letter-spacing:.12em;font-size:12px}
+h1{font-size:clamp(52px,10vw,92px);margin:16px 0 8px;letter-spacing:-.05em}h1 .x{color:#38bdf8}h1 .o{color:#f472b6}.sub{color:#cbd5e1;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0}.stat,.panel{background:linear-gradient(160deg,#121c2e,#0c1424);border:1px solid #1e3a5f;border-radius:20px;padding:18px;box-shadow:0 18px 45px #0007}
+.stat b{font-size:34px;display:block}.stat span{color:#94a3b8;text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:800}
+.layout{display:grid;grid-template-columns:minmax(320px,500px) 1fr;gap:20px;align-items:start}
+#board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:#111827;border:1px solid #334155;padding:14px;border-radius:26px;box-shadow:0 24px 60px #0009}
+.cell{aspect-ratio:1;border:0;border-radius:18px;background:#1e293b;color:#fff;font-size:clamp(48px,10vw,76px);font-weight:950;cursor:pointer;transition:transform .15s,background .15s}
+.cell:hover:not(:disabled){background:#263449;transform:translateY(-2px)}.cell.X{color:#38bdf8}.cell.O{color:#f472b6}.cell.win{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#082f49;box-shadow:0 0 30px #38bdf888}
+button.action{background:#38bdf8;color:#082f49;border:0;padding:13px 20px;border-radius:999px;font-weight:900;cursor:pointer;margin:4px}
+button.secondary{background:#1e293b;color:#fff;border:1px solid #334155}select{padding:12px;border-radius:12px;background:#0f172a;color:#fff;border:1px solid #334155}
+#msg{font-size:22px;font-weight:900;color:#7dd3fc;min-height:32px}.hint{color:#94a3b8;line-height:1.7}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><main class="wrap"><span class="badge">STRATEGY GAME</span>
+<h1>Tic <span class="x">Tac</span> <span class="o">Toe</span></h1>
+<p class="sub">You are X. Outsmart the AI — or challenge a friend.</p>
+<section class="stats"><div class="stat"><b id="wins">0</b><span>Your wins</span></div>
+<div class="stat"><b id="losses">0</b><span>AI wins</span></div><div class="stat"><b id="draws">0</b><span>Draws</span></div>
+<div class="stat"><b id="turn">X</b><span>Turn</span></div></section>
+<div class="layout"><section><div id="board"></div></section>
+<aside class="panel"><p id="msg">Your move — tap a square.</p>
+<label>Mode <select id="mode"><option value="ai">Vs AI</option><option value="friend">2 Players</option></select></label>
+<label>Difficulty <select id="level"><option value="easy">Easy</option><option value="hard" selected>Hard</option></select></label>
+<p><button class="action" id="newBtn">New Round</button><button class="action secondary" id="resetBtn">Reset Score</button></p>
+<h3>How it works</h3><p class="hint">Get three in a row — across, down or diagonal. Hard AI blocks your threats and takes winning moves. Scores persist in your browser.</p></aside></div>
+</main><script>
+let board=Array(9).fill(''),current='X',over=false;
+let score=JSON.parse(localStorage.tttScore||'{"w":0,"l":0,"d":0}');const $=id=>document.getElementById(id);
+const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function winner(b){for(let l of lines)if(b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[1]]===b[l[2]])return{w:b[l[0]],line:l};return b.includes('')?null:{w:'draw',line:[]}}
+function draw(winLine=[]){$('board').innerHTML=board.map((v,i)=>`<button class="cell ${v} ${winLine.includes(i)?'win':''}" onclick="play(${i})" ${v||over?'disabled':''}>${v}</button>`).join('');
+$('wins').textContent=score.w;$('losses').textContent=score.l;$('draws').textContent=score.d;$('turn').textContent=over?'—':current}
+function finish(res){over=true;if(res.w==='X'){score.w++;$('msg').textContent='🎉 You win!'}else if(res.w==='O'){score.l++;$('msg').textContent=$('mode').value==='ai'?'AI wins this round.':'O wins!'}else{score.d++;$('msg').textContent="It's a draw."}
+localStorage.tttScore=JSON.stringify(score);draw(res.line)}
+function play(i){if(over||board[i])return;if($('mode').value==='ai'&&current==='O')return;
+board[i]=current;let res=winner(board);if(res)return finish(res);
+current=current==='X'?'O':'X';$('msg').textContent=current==='X'?'Your move.':($('mode').value==='ai'?'AI is thinking…':'O to move.');draw();
+if($('mode').value==='ai'&&current==='O')setTimeout(aiMove,350)}
+function bestMove(){let empty=board.map((v,i)=>v?null:i).filter(v=>v!==null);
+if($('level').value==='easy'&&Math.random()<.6)return empty[Math.floor(Math.random()*empty.length)];
+for(let p of ['O','X'])for(let i of empty){board[i]=p;let r=winner(board);board[i]='';if(r&&r.w===p)return i}
+if(!board[4])return 4;let corners=[0,2,6,8].filter(i=>!board[i]);if(corners.length)return corners[Math.floor(Math.random()*corners.length)];
+return empty[Math.floor(Math.random()*empty.length)]}
+function aiMove(){if(over)return;board[bestMove()]='O';let res=winner(board);if(res)return finish(res);current='X';$('msg').textContent='Your move.';draw()}
+function newRound(){board=Array(9).fill('');current='X';over=false;$('msg').textContent='Your move — tap a square.';draw()}
+$('newBtn').addEventListener('click',newRound);
+$('resetBtn').addEventListener('click',()=>{score={w:0,l:0,d:0};localStorage.tttScore=JSON.stringify(score);newRound()});
+$('mode').addEventListener('change',newRound);draw();
+</script></body></html>
