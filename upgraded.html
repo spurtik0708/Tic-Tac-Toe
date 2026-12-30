@@ -1,4 +1,4 @@
-<!doctype html><title>Tic Tac Toe Advanced</title><style>body{font-family:system-ui;text-align:center}#g{display:grid;grid-template-columns:repeat(3,90px);gap:8px;justify-content:center}button.c{height:90px;font-size:40px}</style>
+<!doctype html><title>Tic Tac Toe Advanced</title><style>body{font-family:Inter,system-ui;background:radial-gradient(700px 400px at 50% 0,#38bdf833,transparent),#0f172a;color:#fff;min-height:100vh;text-align:center}#g{display:grid;grid-template-columns:repeat(3,90px);gap:8px;justify-content:center}button.c{height:90px;font-size:40px}button{background:#38bdf8;border:0;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer}input,select{padding:10px;border-radius:10px}</style>
 <h1>Tic Tac Toe Advanced</h1><p id=st>Your turn X</p><p>Wins <b id=w>0</b> · Losses <b id=l>0</b> · Draws <b id=d>0</b></p>
 <button onclick="init()">New game</button><div id=g></div>
 <script>let a,wins=+localStorage.ttw||0,loss=+localStorage.ttl||0,draws=+localStorage.ttd||0;
