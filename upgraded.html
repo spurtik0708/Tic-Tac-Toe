@@ -1,0 +1,14 @@
+<!doctype html><title>Tic Tac Toe Advanced</title><style>body{font-family:system-ui;text-align:center}#g{display:grid;grid-template-columns:repeat(3,90px);gap:8px;justify-content:center}button.c{height:90px;font-size:40px}</style>
+<h1>Tic Tac Toe Advanced</h1><p id=st>Your turn X</p><p>Wins <b id=w>0</b> · Losses <b id=l>0</b> · Draws <b id=d>0</b></p>
+<button onclick="init()">New game</button><div id=g></div>
+<script>let a,wins=+localStorage.ttw||0,loss=+localStorage.ttl||0,draws=+localStorage.ttd||0;
+const W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function win(p){return W.some(x=>x.every(i=>a[i]==p))}
+function init(){a=Array(9).fill('');draw();st.textContent='Your turn X'}
+function draw(){g.innerHTML=a.map((v,i)=>`<button class=c onclick="play(${i})">${v}</button>`).join('');w.textContent=wins;l.textContent=loss;d.textContent=draws}
+function best(){for(let p of['O','X'])for(let i=0;i<9;i++)if(!a[i]){a[i]=p;let ok=win(p);a[i]='';if(ok)return i}return a[4]==''?4:a.findIndex(v=>!v)}
+function play(i){if(a[i])return;a[i]='X';if(end())return;let j=best();if(j>=0)a[j]='O';end();draw()}
+function end(){if(win('X')){wins++;localStorage.ttw=wins;st.textContent='You win';draw();return 1}
+if(win('O')){loss++;localStorage.ttl=loss;st.textContent='Computer wins';draw();return 1}
+if(a.every(v=>v)){draws++;localStorage.ttd=draws;st.textContent='Draw';draw();return 1}return 0}
+init()</script>
